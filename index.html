@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-geocode-api-key" content="">
+    <title>NoPlaceForHome</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>NoPlaceForHome <span style="font-weight: 400; opacity: 0.6;">| GTA</span></h1>
+        <div class="header-actions">
+            <span id="last-updated" class="last-updated"></span>
+            <button type="button" id="btn-methodology" class="btn-methodology">Methodology</button>
+            <div class="status-badge">Critical Capacity Alert</div>
+        </div>
+    </header>
+
+    <main id="map-container">
+        <div id="map"></div>
+        
+        <aside class="info-panel">
+            <h2>Regional Risk Summary</h2>
+            <div class="risk-view-toggle" aria-label="Risk view">
+                <button type="button" class="risk-view-btn active" data-risk-view="current">Current Data</button>
+                <button type="button" class="risk-view-btn" data-risk-view="forecast">Forecast</button>
+            </div>
+            <p id="data-snapshot-banner" class="data-snapshot-banner" hidden></p>
+            <div class="region-summary-scroll" aria-label="Regional risk list">
+                <div id="location-list" class="location-list"></div>
+            </div>
+            <p class="panel-disclaimer">
+                Extracted from City of Toronto open source data (Daily shelter overnight occupancy, 2026).
+                Decision support only — verify with shelter operators before operational use.
+            </p>
+            <div class="ask-agent-panel">
+                <h3>Ask Shelter Risk Agent</h3>
+                <div class="agent-quick-prompts">
+                    <button type="button" data-agent-question="Compare current and forecast risk for Toronto.">Toronto comparison</button>
+                    <button type="button" data-agent-question="Which region is forecasted to have the highest risk?">Highest forecast risk</button>
+                </div>
+                <textarea
+                    id="agent-question"
+                    class="agent-question"
+                    rows="3"
+                    placeholder="Ask about current vs forecast shelter risk..."
+                ></textarea>
+                <button type="button" id="ask-agent-submit" class="ask-agent-submit">Ask Agent</button>
+                <div id="agent-answer" class="agent-answer" aria-live="polite"></div>
+            </div>
+        </aside>
+    </main>
+
+    <div id="methodology-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="methodology-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="methodology-title">Methodology</h2>
+                <button type="button" id="methodology-close" class="modal-close" aria-label="Close">×</button>
+            </div>
+            <div id="methodology-body" class="modal-body">
+                <p><strong>Risk score</strong> — 0.40 × pressure + 0.35 × offline_pct + 0.25 × funding_mismatch (each 0–1). pressure = 1 − unoccupied/capacity_actual; offline_pct = unavailable/capacity_actual; funding_mismatch normalizes |actual − funded| / funded.</p>
+                <p><strong>Regional selection</strong> — Per city, latest day per shelter; shelter with highest 7-day trailing mean of risk_score is shown. Displayed risk is that smoothed value; same-day snapshot is listed when it differs.</p>
+                <p><strong>Data</strong> — City of Toronto Daily shelter overnight occupancy (open data).</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

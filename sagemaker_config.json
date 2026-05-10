@@ -1,0 +1,13 @@
+{
+  "sagemaker": {
+    "endpoint_name": "shelter-occupancy-forecast",
+    "region_name": "us-east-1",
+    "model_name": "shelter-occupancy-model",
+    "description": "SageMaker endpoint for shelter occupancy forecasting"
+  },
+  "prediction_config": {
+    "batch_size": 100,
+    "content_type": "application/json",
+    "timeout_seconds": 60
+  }
+}

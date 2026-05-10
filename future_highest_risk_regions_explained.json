@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-05-10T00:18:39.423501+00:00",
+  "data_snapshot_through": null,
+  "explain_risk_min": 0.0,
+  "methodology": {
+    "risk_score": "0.40 \u00d7 pressure + 0.35 \u00d7 offline_pct + 0.25 \u00d7 funding_mismatch, each in [0,1]. pressure = 1 \u2212 unoccupied_rooms / capacity_actual_room; offline_pct = unavailable_rooms / capacity_actual_room; funding_mismatch = normalized |actual \u2212 funded| / funded.",
+    "regional_pick": "Per city, one row per shelter at its latest occupancy_date; the shelter with the highest 7-day trailing mean of risk_score is selected. risk_score in the JSON is that smoothed value; risk_score_snapshot is the raw score on that date.",
+    "data_attribution": "Extracted from City of Toronto open data: Daily shelter overnight occupancy (2026 snapshot used in training).",
+    "llm_backend": "Structured explanations use IBM watsonx when WATSONX_* variables are set (see explain_regions.py); otherwise Featherless OpenAI-compatible API."
+  },
+  "regions": [
+    {
+      "region": "Toronto",
+      "status": "Forecast",
+      "forecast": true,
+      "forecast_date": "2026-05-08",
+      "risk_score": 0.6128,
+      "risk_level": "High",
+      "location_name": "COSTI Hotel Program Dixon",
+      "address": "640 Dixon Rd.",
+      "city": "Toronto",
+      "postal_code": "M9W 1J1",
+      "predicted_occupancy": 67.15833333333333,
+      "occupied_rooms": 67.15833333333333,
+      "pressure": 1.0,
+      "offline_pct": 0.5259259259181344,
+      "funding_mismatch": 0.11488673139047034,
+      "capacity_actual_room": 67.5,
+      "capacity_funded_room": 103.0,
+      "unoccupied_rooms": 0.0,
+      "unavailable_rooms": 35.5,
+      "top_driver": "Top contributor to the score: pressure \u2014 low unoccupied-room slack (pressure)",
+      "explanation_structured": {
+        "summary": "Shelter capacity stress is elevated due to high pressure and offline rooms, with a risk score of 0.6128 indicating a high risk level.",
+        "drivers": [
+          "pressure=1.0",
+          "offline_pct=0.5259259259181344",
+          "unoccupied_rooms=0.0"
+        ],
+        "caveats": "Forecast data may not reflect current conditions, as it is based on a snapshot of predicted occupancy on 2026-05-08."
+      },
+      "explanation": "Shelter capacity stress is elevated due to high pressure and offline rooms, with a risk score of 0.6128 indicating a high risk level.",
+      "explanation_source": "watsonx",
+      "explanation_model": "meta-llama/llama-3-3-70b-instruct"
+    },
+    {
+      "region": "Mississauga",
+      "status": "No forecast",
+      "forecast": true,
+      "risk_score": null,
+      "risk_level": "Unknown",
+      "location_name": null,
+      "address": null,
+      "city": "Mississauga",
+      "postal_code": null,
+      "explanation_structured": null,
+      "explanation": null,
+      "explanation_source": null,
+      "explanation_model": null
+    },
+    {
+      "region": "Etobicoke",
+      "status": "Forecast",
+      "forecast": true,
+      "forecast_date": "2026-05-08",
+      "risk_score": 0.427,
+      "risk_level": "Moderate",
+      "location_name": "CONC Etobicoke Hotel Program",
+      "address": "445 Rexdale Blvd",
+      "city": "Etobicoke",
+      "postal_code": "M9W 6P8",
+      "predicted_occupancy": 143.05,
+      "occupied_rooms": 143.05,
+      "pressure": 1.0,
+      "offline_pct": 0.06293706293662282,
+      "funding_mismatch": 0.019736842105133313,
+      "capacity_actual_room": 143.0,
+      "capacity_funded_room": 152.0,
+      "unoccupied_rooms": 0.0,
+      "unavailable_rooms": 9.0,
+      "top_driver": "Top contributor to the score: pressure \u2014 low unoccupied-room slack (pressure)",
+      "explanation_structured": {
+        "summary": "The CONC Etobicoke Hotel Program in Etobicoke is experiencing high pressure due to low unoccupied rooms, with a pressure value of 1.0 and no unoccupied rooms available.",
+        "drivers": [
+          "pressure=1.0",
+          "unoccupied_rooms=0.0",
+          "offline_pct=0.06293706293662282"
+        ],
+        "caveats": "This is a forecast for 2026-05-08, not a snapshot of current conditions."
+      },
+      "explanation": "The CONC Etobicoke Hotel Program in Etobicoke is experiencing high pressure due to low unoccupied rooms, with a pressure value of 1.0 and no unoccupied rooms available.",
+      "explanation_source": "watsonx",
+      "explanation_model": "meta-llama/llama-3-3-70b-instruct"
+    },
+    {
+      "region": "Scarborough",
+      "status": "Forecast",
+      "forecast": true,
+      "forecast_date": "2026-05-08",
+      "risk_score": 0.4083,
+      "risk_level": "Moderate",
+      "location_name": "Scarborough Women's Shelter - Milner",
+      "address": "20 Milner Business Ct",
+      "city": "Scarborough",
+      "postal_code": "M1B 3M6",
+      "predicted_occupancy": 104.0,
+      "occupied_rooms": 104.0,
+      "pressure": 1.0,
+      "offline_pct": 0.019230769230584317,
+      "funding_mismatch": 0.006289308176041296,
+      "capacity_actual_room": 104.0,
+      "capacity_funded_room": 106.0,
+      "unoccupied_rooms": 0.0,
+      "unavailable_rooms": 2.0,
+      "top_driver": "Top contributor to the score: pressure \u2014 low unoccupied-room slack (pressure)",
+      "explanation_structured": {
+        "summary": "The Scarborough Women's Shelter - Milner is experiencing high pressure due to low unoccupied rooms, with 0 unoccupied rooms available and 2 rooms offline. The shelter's capacity is fully utilized, with 104 occupied rooms out of 104 actual available rooms.",
+        "drivers": [
+          "pressure=1.0",
+          "unoccupied_rooms=0.0",
+          "offline_pct=0.019230769230584317"
+        ],
+        "caveats": "This is a forecast for May 8, 2026, and actual numbers may vary."
+      },
+      "explanation": "The Scarborough Women's Shelter - Milner is experiencing high pressure due to low unoccupied rooms, with 0 unoccupied rooms available and 2 rooms offline. The shelter's capacity is fully utilized, with 104 occupied rooms out of 104 actual available rooms.",
+      "explanation_source": "watsonx",
+      "explanation_model": "meta-llama/llama-3-3-70b-instruct"
+    },
+    {
+      "region": "North York",
+      "status": "Forecast",
+      "forecast": true,
+      "forecast_date": "2026-05-08",
+      "risk_score": 0.458,
+      "risk_level": "Moderate",
+      "location_name": "COSTI Uptown Hotel Program",
+      "address": "55 Hallcrown Pl",
+      "city": "North York",
+      "postal_code": "M2J 4R1",
+      "predicted_occupancy": 105.565,
+      "occupied_rooms": 105.565,
+      "pressure": 1.0,
+      "offline_pct": 0.1462264150929601,
+      "funding_mismatch": 0.02741702741679004,
+      "capacity_actual_room": 106.0,
+      "capacity_funded_room": 115.5,
+      "unoccupied_rooms": 0.0,
+      "unavailable_rooms": 15.5,
+      "top_driver": "Top contributor to the score: pressure \u2014 low unoccupied-room slack (pressure)",
+      "explanation_structured": {
+        "summary": "The shelter capacity stress is high due to a low number of unoccupied rooms and a significant number of unavailable rooms, with a pressure of 1.0 and offline_pct of 0.146, indicating a potential crisis in the shelter system.",
+        "drivers": [
+          "pressure=1.0",
+          "offline_pct=0.146",
+          "unoccupied_rooms=0.0"
+        ],
+        "caveats": "This is a forecast for May 8, 2026, and actual numbers may vary."
+      },
+      "explanation": "The shelter capacity stress is high due to a low number of unoccupied rooms and a significant number of unavailable rooms, with a pressure of 1.0 and offline_pct of 0.146, indicating a potential crisis in the shelter system.",
+      "explanation_source": "watsonx",
+      "explanation_model": "meta-llama/llama-3-3-70b-instruct"
+    },
+    {
+      "region": "Vaughan",
+      "status": "Forecast",
+      "forecast": true,
+      "forecast_date": "2026-05-08",
+      "risk_score": 0.4144,
+      "risk_level": "Moderate",
+      "location_name": "TSSS North Hotel Program",
+      "address": "3600 Steeles Ave W",
+      "city": "Vaughan",
+      "postal_code": "L4L 8P5",
+      "predicted_occupancy": 58.17,
+      "occupied_rooms": 58.17,
+      "pressure": 0.9666666666672222,
+      "offline_pct": 0.0,
+      "funding_mismatch": 0.11111111110864198,
+      "capacity_actual_room": 60.0,
+      "capacity_funded_room": 45.0,
+      "unoccupied_rooms": 2.0,
+      "unavailable_rooms": 0.0,
+      "top_driver": "Top contributor to the score: pressure \u2014 low unoccupied-room slack (pressure)",
+      "explanation_structured": {
+        "summary": "The TSSS North Hotel Program in Vaughan is experiencing moderate shelter capacity stress due to low spare room slack, with a pressure of 0.97 and only 2 unoccupied rooms available. The program's actual capacity exceeds its funded capacity, indicating a potential funding gap.",
+        "drivers": [
+          "pressure=0.97",
+          "unoccupied_rooms=2",
+          "funding_mismatch=0.11"
+        ],
+        "caveats": "This is a forecast scenario, not a historical snapshot."
+      },
+      "explanation": "The TSSS North Hotel Program in Vaughan is experiencing moderate shelter capacity stress due to low spare room slack, with a pressure of 0.97 and only 2 unoccupied rooms available. The program's actual capacity exceeds its funded capacity, indicating a potential funding gap.",
+      "explanation_source": "watsonx",
+      "explanation_model": "meta-llama/llama-3-3-70b-instruct"
+    }
+  ]
+}

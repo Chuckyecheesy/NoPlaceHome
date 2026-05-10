@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+joblib
+openai
+python-dotenv
+certifi>=2024.0.0
+ibm-watsonx-ai>=1.0.0

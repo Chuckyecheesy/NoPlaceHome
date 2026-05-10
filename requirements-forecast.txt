@@ -1,0 +1,7 @@
+# Optional: baseline forecasting (Prophet + diagnostics)
+# pip install -r requirements-forecast.txt
+numpy>=1.23
+pandas>=2.0
+matplotlib>=3.7
+prophet>=1.1
+boto3>=1.26

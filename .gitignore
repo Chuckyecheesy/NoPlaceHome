@@ -1,0 +1,71 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+.venv/
+venv/
+ENV/
+env/
+
+# Tooling / tests
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Project artifacts (regenerate locally)
+model/
+*.joblib
+.venv_pkgs/
+
+# Batch / one-off outputs (adjust if you want these tracked)
+batch_input.jsonl.out
+*.log
+
+# Broken / nested clones (not part of this app)
+NoPlaceHome/
+
+# Vendored IBM samples (separate git repo; clone separately if needed)
+watsonx-developer-hub/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
